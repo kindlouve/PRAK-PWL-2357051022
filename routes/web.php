@@ -16,3 +16,7 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])->name('mataku
 Route::get('/users', [UserController::class, 'index']);
 Route::get('/user/create', [UserController::class, 'create']);
 Route::post('/user/store', [UserController::class, 'store']);
+
+Route::get('/user/edit/{id}', [UserController::class, 'edit']);
+Route::post('/user/update/{id}', [UserController::class, 'update']);
+Route::post('/user/delete/{id}', [UserController::class, 'destroy']);
