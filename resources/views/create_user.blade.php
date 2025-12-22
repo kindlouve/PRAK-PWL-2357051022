@@ -1,26 +1,41 @@
 @extends('layouts.app')
 
+@section('title', 'Tambah User')
+
 @section('content')
-<div>
-    <h1>Buat Pengguna Baru</h1>
+<div class="card shadow">
+    <div class="card-header bg-success text-white">
+        Form Tambah User
+    </div>
 
-    <form action="{{ route('user.store') }}" method="POST">
-        @csrf
+    <div class="card-body">
+        <form method="POST" action="/user/store">
+            @csrf
 
-        <label for="nama">Nama:</label><br>
-        <input type="text" id="nama" name="nama"><br>
+            <div class="mb-3">
+                <label class="form-label">Nama</label>
+                <input type="text" name="nama" class="form-control" required>
+            </div>
 
-        <label for="npm">NPM:</label><br>
-        <input type="text" id="npm" name="npm"><br>
+            <div class="mb-3">
+                <label class="form-label">NPM</label>
+                <input type="text" name="npm" class="form-control" required>
+            </div>
 
-        <label for="kelas">Kelas:</label><br>
-        <select name="kelas_id" id="kelas_id">
-            @foreach ($kelas as $kelasItem)
-                <option value="{{ $kelasItem->id }}">{{ $kelasItem->nama_kelas }}</option>
-            @endforeach
-        </select><br>
+            <div class="mb-3">
+                <label class="form-label">Kelas</label>
+                <select name="kelas_id" class="form-control" required>
+                    <option value="">-- Pilih Kelas --</option>
+                    @foreach ($kelas as $k)
+                        <option value="{{ $k->id }}">
+                            {{ $k->nama_kelas }}
+                        </option>
+                    @endforeach
+                </select>
+            </div>
 
-        <button type="submit">Submit</button>
-    </form>
+            <button class="btn btn-success">Simpan</button>
+        </form>
+    </div>
 </div>
 @endsection
