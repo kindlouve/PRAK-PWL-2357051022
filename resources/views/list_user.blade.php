@@ -1,26 +1,16 @@
 @extends('layouts.app')
 
-@section('content')
-    <h1>Daftar Pengguna</h1>
+@section('title', 'List User')
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nama</th>
-                <th>NPM</th>
-                <th>Kelas</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach ($users as $user)
-                <tr>
-                    <td>{{ $user->id }}</td>
-                    <td>{{ $user->nama }}</td>
-                    <td>{{ $user->nim }}</td>
-                    <td>{{ $user->nama_kelas }}</td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
+@section('content')
+<div class="card shadow">
+    <div class="card-header bg-primary text-white d-flex justify-content-between">
+        <span>Daftar User</span>
+        <a href="/user/create" class="btn btn-light btn-sm">+ Tambah User</a>
+    </div>
+
+    <div class="card-body">
+        <x-user-table :users="$users" />
+    </div>
+</div>
 @endsection

@@ -34,7 +34,7 @@ class UserController extends Controller
         'kelas_id' => $request->input('kelas_id'),
     ]);
 
-    return redirect()->to('/user');
+    return redirect()->to('/users');
 }
 
     public function index()
